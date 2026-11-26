@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram id="GKm9lzFEjXZfZVMH9EvN" name="ページ-1">
-        <mxGraphModel dx="1701" dy="451" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+        <mxGraphModel dx="1534" dy="375" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -34,10 +34,10 @@
                 <mxCell id="S8d4J0zYoOAqeVoPMWeY-24" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="一覧から本を選択&lt;div&gt;する&lt;/div&gt;" vertex="1">
                     <mxGeometry height="60" width="120" x="500" y="360" as="geometry"/>
                 </mxCell>
-                <mxCell id="S8d4J0zYoOAqeVoPMWeY-25" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="条件に合った本が&lt;div&gt;表示される&lt;/div&gt;" vertex="1">
+                <mxCell id="S8d4J0zYoOAqeVoPMWeY-25" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;◻&lt;/span&gt;条件に合った本が&lt;div&gt;表示される&lt;/div&gt;" vertex="1">
                     <mxGeometry height="60" width="120" x="370" y="360" as="geometry"/>
                 </mxCell>
-                <mxCell id="S8d4J0zYoOAqeVoPMWeY-26" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;◻&lt;/span&gt;条件を選び、検索ボタンを押す" vertex="1">
+                <mxCell id="S8d4J0zYoOAqeVoPMWeY-26" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;✅&lt;/span&gt;条件を選び、検索ボタンを押す" vertex="1">
                     <mxGeometry height="60" width="120" x="240" y="360" as="geometry"/>
                 </mxCell>
                 <mxCell id="S8d4J0zYoOAqeVoPMWeY-27" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="お任せ条件で検索&lt;div&gt;できる&lt;/div&gt;" vertex="1">
