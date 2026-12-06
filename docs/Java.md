@@ -131,7 +131,50 @@
 		- 境界を指定していない場合はObject型に置き換えられる。
 		- 境界を指定している場合は境界型に置き換えられる。
 		- 要素を取り出す際、必要に応じてコンパイラが型キャストを挿入する。
-
-		- 境界を指定していない場合はObject型に置き換えられる。
-		- 境界を指定している場合は境界型に置き換えられる。
-		- 必要に応じてコンパイラが型キャストへ置き換わる。
+- **HttpClientについて**
+	- `HttpClient`は、JavaからWebサーバーなどにHTTPリクエストを送り、そのレスポンスを受け取るためのクラス。
+	- HTTP通信では、主に次のクラスを使用する。
+		- `HttpClient`
+		- `HttpRequest`
+		- `HttpResponse`
+	- それぞれの役割
+		- `HttpClient`
+			- HTTP通信を実行するためのクライアント
+			- 接続設定や通信方法などを管理する。
+		- `HttpRequest`
+			- サーバーに何を要求するかを定義する。
+			- 以下の情報を設定できる。
+				- 接続先URL
+				- HTTPメソッド（GET、POSTなど）
+				- リクエストヘッダー
+				- リクエスト本文
+				- リクエストのタイムアウト時間など
+		- `HttpResponse`
+			- サーバーから返された情報を保持する。
+			- 以下の情報を取得する。
+				- ステータスコード
+				- レスポンスヘッダー
+				- レスポンス本文など
+	- **`HttpClient`の生成方法**
+		- `HttpClient`はコンストラクタが`protected`であり、`new HttpClient()`のように直接インスタンス化ができない。代わりに以下の２通りの方法で生成する。
+		- **デフォルト設定を利用して生成する場合**：
+			- `HttpClient client = HttpClient.newHttpClient();`
+				- `newBuilder().build()`と同義
+		- **通信設定を変更したい場合**：`newBuilder()`で設定を行い、最後に`build()`を呼び出して生成する。
+			- `HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();`
+			- 設定項目は、[公式ドキュメント](https://docs.oracle.com/javase/jp/11/docs/api/java.net.http/java/net/http/HttpClient.html)
+		- 一度`build()`で生成されると設定は変更不可となり、複数のリクエスト送信に使いまわすことができる。
+	- **`HttpClient`でリクエストを送信する方法**
+		- **同期通信**：`send()`は、レスポンスを受け取るまで処理を待機するメソッド。
+			- **コード例**：`HttpResponse<String>response = client.send(request, HttpResponse.BodyHandlers.ofString());`
+		- **非同期通信**：`sendAsync()`は、リクエスト送信後、レスポンスを待たずに処理を返す。戻り値は、`CompletableFuture`
+			- **コード例**：`CompletableFuture<HttpResponse<String>> future = client.sendAsync(request, HttpResponse.BodyHandlers.ofString());`
+	- **BodyHandlerとは**
+		- HTTPレスポンスの本文をどのように処理するかを決める仕組み。
+		- `send()`や`sendAsync()`を使用するときに指定する必要がある。
+	- **HttpResponseから情報を取得**
+		- HTTP通信が完了すると、HttpResponseからメソッド（`statusCode()`、`headers()`、`body()`など）を使用することでレスポンス情報を取得できる。
+		- 詳細は[公式ドキュメント](https://docs.oracle.com/javase/jp/11/docs/api/java.net.http/java/net/http/HttpResponse.html)
+	- **`HttpClient`を使用するときの例外(`send()`)**
+		- `IOException` 通信に失敗した場合
+		- `InterruptedException` 通信処理が中断された
