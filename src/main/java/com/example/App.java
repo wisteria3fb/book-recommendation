@@ -5,6 +5,9 @@ import java.io.IOException;
 import java.util.List;
 
 import com.example.model.Book;
+import com.example.model.BookGenre;
+import com.example.model.BookLength;
+import com.example.model.BookSearchCriteria;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -28,8 +31,16 @@ public class App extends Application {
         stage.show();
     }
 
-    public static List<Book> searchBooks(String genre, String length) {
-        return bookSearch.search(genre, length);
+    public static List<Book> searchBooks(String genre, String length) { 
+        BookGenre bookGenre = BookGenre.fromDisplayName(genre);
+        BookLength bookLength = switch(length) {
+            case "短い" -> BookLength.SHORT;
+            case "普通" -> BookLength.NORMAL;
+            case "長い" -> BookLength.LONG;
+            default -> throw new IllegalArgumentException();
+        };
+        BookSearchCriteria criteria = new BookSearchCriteria(bookGenre, bookLength);
+        return bookSearch.search(criteria);
     }
 
     public static void showRecommendations(List<Book> books) throws IOException {

@@ -3,6 +3,7 @@ package com.example;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Objects;
 
 import com.example.model.Book;
 
@@ -28,7 +29,6 @@ public class RecommendationsController {
     @FXML
     private void initialize() {
 
-        // 戻るボタンのイベントを設定
         backButton.setOnAction(e -> {
             try {
                 App.setRoot("search");
@@ -38,21 +38,26 @@ public class RecommendationsController {
         });
     }
 
+    /**
+     * 書籍一覧を画面に表示する
+     * @param books
+     */
     public void setBooks(List<Book> books) {
-
+        Objects.requireNonNull(books, "books must not be null");
+        
         bookListContainer.getChildren().clear();
 
-        if (books.isEmpty()) {
-            bookListContainer.getChildren().add(
-                    new Label("条件に合う本が見つかりませんでした。"));
-            return;
-        }
-
         for (Book book : books) {
+            String pageCount = book.getPageCount() == null 
+            ? "ページ不明" 
+            : book.getPageCount() + "ページ";
+
             Label label = new Label(
                     book.getTitle()
-                    + " / " + book.getGenre()
-                    + " / " + book.getLength()
+                    + " / " 
+                    + book.getCategories()
+                    + " / " 
+                    + pageCount
             );
 
             bookListContainer.getChildren().add(label);

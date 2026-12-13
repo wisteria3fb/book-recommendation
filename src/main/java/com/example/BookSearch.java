@@ -2,7 +2,12 @@
 package com.example;
 
 import com.example.model.Book;
+import com.example.model.BookLength;
+import com.example.model.BookSearchCriteria;
+import com.example.repository.BookRepository;
+
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class BookSearch {
@@ -10,15 +15,19 @@ public class BookSearch {
     private final BookRepository bookRepository;
 
     public BookSearch(BookRepository bookRepository) {
-        this.bookRepository = bookRepository;
+        this.bookRepository = Objects.requireNonNull(bookRepository, "bookRepository must not be null");
     }
 
-    public List<Book> search(String genre, String length) {
+    public List<Book> search(BookSearchCriteria criteria) {
+        Objects.requireNonNull(criteria, "criteria must not be null");
 
-        return bookRepository.findAll().stream()
-                .filter(book -> book.getGenre().equals(genre))
-                .filter(book -> book.getLength().equals(length))
-                .collect(Collectors.toList());
+        BookLength length = criteria.getLength();
+        String genre = criteria.getGenre().getDisplayName();
+
+        return bookRepository.search(criteria).stream()
+                .filter(book -> book.getCategories().contains(genre))
+                .filter(book -> length.matches(book.getPageCount()))
+                .toList();
     }
     
 }

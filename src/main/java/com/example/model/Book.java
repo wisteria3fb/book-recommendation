@@ -6,7 +6,7 @@ import java.util.Objects;
 
 /**
  * 書籍情報を表すクラス
- * Book
+ * 
  */
 public class Book {
 
@@ -21,14 +21,14 @@ public class Book {
 
     /**
      * 書籍情報を生成する。
-     * @param title //書籍のタイトル
-     * @param authors //著者
-     * @param description //内容紹介
-     * @param pageCount //ページ数
-     * @param isbn13 //isbn
-     * @param isbn10 //isbn
-     * @param categories //APIから返ってくるカテゴリ情報
-     * @param infoLink //書籍の詳細情報へのURL
+     * @param title 書籍のタイトル
+     * @param authors 著者
+     * @param description 内容紹介
+     * @param pageCount ページ数
+     * @param isbn13 13桁のisbn
+     * @param isbn10 10桁のisbn
+     * @param categories APIから返ってくるカテゴリ情報
+     * @param infoLink 書籍の詳細情報へのURL
      *
      * @throws NullPointerException 必須項目がnullの場合
      * @throws IllegalArgumentException 値が許容範囲外の場合
