@@ -131,50 +131,105 @@
 		- 境界を指定していない場合はObject型に置き換えられる。
 		- 境界を指定している場合は境界型に置き換えられる。
 		- 要素を取り出す際、必要に応じてコンパイラが型キャストを挿入する。
-- **HttpClientについて**
-	- `HttpClient`は、JavaからWebサーバーなどにHTTPリクエストを送り、そのレスポンスを受け取るためのクラス。
-	- HTTP通信では、主に次のクラスを使用する。
+- **Http通信について**
+	- JavaでHTTP通信を行う際は、主に次の３つを使用する。
 		- `HttpClient`
 		- `HttpRequest`
 		- `HttpResponse`
-	- それぞれの役割
+	- **それぞれの役割**
 		- `HttpClient`
-			- HTTP通信を実行するためのクライアント
+			- HTTP通信を実行する。HTTPリクエストを送信し、レスポンスを受け取る
 			- 接続設定や通信方法などを管理する。
 		- `HttpRequest`
-			- サーバーに何を要求するかを定義する。
+			- サーバーに送信するリクエストの内容を定義する。
 			- 以下の情報を設定できる。
-				- 接続先URL
+				- 接続先URI
 				- HTTPメソッド（GET、POSTなど）
 				- リクエストヘッダー
 				- リクエスト本文
 				- リクエストのタイムアウト時間など
 		- `HttpResponse`
-			- サーバーから返された情報を保持する。
+			- サーバーから返されたレスポンスの情報を保持する。
 			- 以下の情報を取得する。
 				- ステータスコード
 				- レスポンスヘッダー
 				- レスポンス本文など
+	- HTTP通信の基本的な流れ
+		1. HttpClientを生成する。
+		2. HttpRequestを生成し、 リクエスト内容を設定する。
+		3. HttpClientを使用しリクエストを送信する。
+		4. サーバーから返されたHttpResponseを受け取る。
+		5. HttpResponseからステータスコードやレスポンス本文などを取得する。
+	- **HttpClientについて**
+		- `HttpClient`は、JavaからWebサーバーなどにHTTPリクエストを送信し、そのレスポンスを受け取るためのクラス。
 	- **`HttpClient`の生成方法**
-		- `HttpClient`はコンストラクタが`protected`であり、`new HttpClient()`のように直接インスタンス化ができない。代わりに以下の２通りの方法で生成する。
-		- **デフォルト設定を利用して生成する場合**：
+		- `HttpClient`はコンストラクタが`protected`であるため、`new HttpClient()`のように直接インスタンス化ができない。代わりに以下の２通りの方法で生成する。
+		- **①デフォルト設定を利用して生成する場合**：
 			- `HttpClient client = HttpClient.newHttpClient();`
-				- `newBuilder().build()`と同義
-		- **通信設定を変更したい場合**：`newBuilder()`で設定を行い、最後に`build()`を呼び出して生成する。
+				- デフォルト設定のHttpClientを生成する。
+				- 内部的には`HttpClient.newBuilder().build()`と同義
+		- **②通信設定を変更したい場合**：`newBuilder()`で設定を行い、最後に`build()`を呼び出して生成する。
 			- `HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();`
-			- 設定項目は、[公式ドキュメント](https://docs.oracle.com/javase/jp/11/docs/api/java.net.http/java/net/http/HttpClient.html)
-		- 一度`build()`で生成されると設定は変更不可となり、複数のリクエスト送信に使いまわすことができる。
-	- **`HttpClient`でリクエストを送信する方法**
-		- **同期通信**：`send()`は、レスポンスを受け取るまで処理を待機するメソッド。
-			- **コード例**：`HttpResponse<String>response = client.send(request, HttpResponse.BodyHandlers.ofString());`
-		- **非同期通信**：`sendAsync()`は、リクエスト送信後、レスポンスを待たずに処理を返す。戻り値は、`CompletableFuture`
-			- **コード例**：`CompletableFuture<HttpResponse<String>> future = client.sendAsync(request, HttpResponse.BodyHandlers.ofString());`
-	- **BodyHandlerとは**
-		- HTTPレスポンスの本文をどのように処理するかを決める仕組み。
-		- `send()`や`sendAsync()`を使用するときに指定する必要がある。
-	- **HttpResponseから情報を取得**
-		- HTTP通信が完了すると、HttpResponseからメソッド（`statusCode()`、`headers()`、`body()`など）を使用することでレスポンス情報を取得できる。
-		- 詳細は[公式ドキュメント](https://docs.oracle.com/javase/jp/11/docs/api/java.net.http/java/net/http/HttpResponse.html)
-	- **`HttpClient`を使用するときの例外(`send()`)**
-		- `IOException` 通信に失敗した場合
-		- `InterruptedException` 通信処理が中断された
+			- `build()`は設定内容をもとに`HttpClient`を生成する。
+		- 一度`build()`で生成されると設定は変更不可となる。
+		- 生成したインスタンスは、複数のHTTPリクエスト使いまわすことができる。	
+		- 設定項目は、[公式ドキュメント](https://docs.oracle.com/javase/jp/11/docs/api/java.net.http/java/net/http/HttpClient.html)を参照
+		- **`HttpClient`でリクエストを送信する方法**
+			- HTTPリクエストの送信方法には、同期通信と非同期通信の2種類がある。
+			- **同期通信**：`send()`
+			- send()は、サーバーからレスポンスを受け取るまで処理を待機するメソッド。
+				- **コード例**：`HttpResponse<String>response = client.send(request, HttpResponse.BodyHandlers.ofString());`
+				- レスポンスを受け取るまで、次の処理に進まない。
+			- **非同期通信**：`sendAsync()`
+			- `sendAsync()`は、リクエスト送信後、レスポンスの受信を待たずに処理を返すメソッド。
+				- **コード例**：`CompletableFuture<HttpResponse<String>> future = client.sendAsync(request, HttpResponse.BodyHandlers.ofString());`
+				- 戻り値は、`CompletableFuture`を通じて後から取得できる
+		- **BodyHandlerとは**
+			- BodyHandlerは、HTTPレスポンスの本文（Body）をどのように処理するかを決める仕組み。
+			- `send()`や`sendAsync()`を使用するときに指定する必要がある。
+			- 一つの例として、次のコードではレスポンス本文をStringとして受け取る`HttpResponse.BodyHandlers.ofString()`
+		- **HttpResponseから情報を取得**
+			- HTTP通信が完了すると、HttpResponseから各種メソッド（`statusCode()`、`headers()`、`body()`など）を使用することでレスポンス情報を取得できる。
+			- 詳細は[公式ドキュメント](https://docs.oracle.com/javase/jp/11/docs/api/java.net.http/java/net/http/HttpResponse.html)
+	- **HttpRequestについて**
+		- `HttpRequest`は、JavaからHTTP通信を行う際に、サーバへ通信するリクエストの内容を定義するクラス。
+		- **`HttpRequest`の生成方法**
+			- `HttpRequest`はコンストラクタが`protected`であり、`new HttpRequest()`のように直接インスタンス化ができない。
+			- そのため、`HttpRequest.new Builder()`でビルドを生成し、設定を行った後、`build()`を呼び出して生成する。
+			- **①基本的な生成方法**：
+				- `HttpRequest request = HttpRequest.newBuilder().build();`
+			- **接続先URLを指定する場合**：
+				- `HttpRequest request = HttpRequest.newBuilder().uri(URI.create("https://example.com")).build();`
+			- **設定を追加したい場合**：
+				- - `newBuilder()`で各種設定を行い、最後に`build()`を呼び出して生成する。
+			- 一度`build()`で生成されると設定は変更不可となる。
+			- その他の設定項目は[公式ドキュメント](https://docs.oracle.com/javase/jp/11/docs/api/java.net.http/java/net/http/HttpRequest.Builder.html)
+	- **HttpResponseについて**
+		- `HttpResponse`は、サーバーから返されたHTTPレスポンスの情報を保持するインターフェース
+		- 主に以下の情報を取得できる。
+			- ステータスコード
+			- レスポンスヘッダー
+			- レスポンス本文
+			- リクエスト先のURL
+			- 使用されたHTTPバージョンなど
+			- HttpClientの`send()`や`sendAsync()`を使用し、HTTPリクエストを送信した結果として取得する。
+		- **`HttpResponse`の型パラメータ**
+			- HttpResponseはジェネリクスを使用しており、`HttpResponse<T>`の形式で表される。
+			- このTは、レスポンス本文（Body）のデータ型を表す。
+			- 例えば、次のコードの場合、
+				- `HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());`
+			- `HttpResponse<String>`：レスポンス本文の型が`String`であることを表す。    
+			- `BodyHandlers.ofString()`：レスポンス本文を`String`として受け取ることを指定する。
+			- つまり、**BodyHandlerで指定した処理方法によって、HttpResponseの本文の型が決まる。**
+		- **`HttpResponse`から情報を取得**
+			- よく使用するメソッドは、`statusCode()`、`headers()`、`body()`の３つ。
+				- ①`statusCode()`
+					- HTTPステータスコードを取得する。
+				- ②`headers()`
+					- レスポンスヘッダーを取得する。
+					- レスポンスヘッダーには、コンテンツの種類や文字コードなど、レスポンスに関する追加情報が含まれる。
+				- ③`body()`
+					- レスポンス本文を取得する。
+					- `BodyHandlers.ofString()`を指定した場合は、`String`として取得できる。
+					- レスポンス本文には、HTMLやJSONなどのサーバーから返されたデータが含まれる。
+					- 詳細は、[公式ドキュメント](https://docs.oracle.com/javase/jp/11/docs/api/java.net.http/java/net/http/HttpResponse.html)
