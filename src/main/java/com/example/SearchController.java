@@ -7,7 +7,6 @@ import java.util.List;
 import com.example.model.Book;
 
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 
@@ -46,7 +45,6 @@ public class SearchController {
     private final AlertView alertView = new AlertView();
 
     private void handleSearch() {
-
         String genre = genreComBox.getValue();
         String length = lengthComBox.getValue();
 
