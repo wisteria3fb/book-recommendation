@@ -27,9 +27,6 @@ public class RecommendationsController {
     private Button backButton;
 
     @FXML
-    private VBox bookListContainer;
-
-    @FXML
     private void initialize() {
 
         backButton.setOnAction(e -> {
