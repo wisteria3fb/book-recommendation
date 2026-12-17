@@ -10,6 +10,7 @@ import com.example.model.Book;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.layout.VBox;
 
 public class RecommendationsController {
@@ -19,6 +20,8 @@ public class RecommendationsController {
     @FXML
     private Label descriptionLabel;
 
+    @FXML
+    private ListView<String> bookList;
 
     @FXML
     private Button backButton;
@@ -40,27 +43,24 @@ public class RecommendationsController {
 
     /**
      * 書籍一覧を画面に表示する
+     * 
      * @param books
      */
     public void setBooks(List<Book> books) {
         Objects.requireNonNull(books, "books must not be null");
-        
-        bookListContainer.getChildren().clear();
-
-        for (Book book : books) {
-            String pageCount = book.getPageCount() == null 
-            ? "ページ不明" 
-            : book.getPageCount() + "ページ";
-
-            Label label = new Label(
-                    book.getTitle()
+    
+        List<String> labels = books.stream().map(
+            book -> {
+                String pageCount = book.getPageCount() == null
+                ? "ページ不明"
+                : book.getPageCount() + "ページ";
+                return book.getTitle() 
                     + " / " 
                     + book.getCategories()
                     + " / " 
-                    + pageCount
-            );
-
-            bookListContainer.getChildren().add(label);
-        }
+                    + pageCount;
+            }).toList();
+            System.out.println(labels);
+            bookList.getItems().setAll(labels);
     }
 }
